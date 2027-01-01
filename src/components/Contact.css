@@ -1,0 +1,473 @@
+.contact {
+  overflow-x: clip;
+  padding-bottom: clamp(72px, 9vw, 120px);
+}
+
+.contact-wrap {
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.contact-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(34px, 5.4vw, 64px) clamp(20px, 5vw, 64px);
+  border-radius: clamp(26px, 3.4vw, 36px);
+  background: linear-gradient(
+    160deg,
+    rgba(139, 123, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.045) 46%,
+    rgba(45, 212, 191, 0.07) 100%
+  );
+  text-align: center;
+}
+
+/* Ambient animated auras */
+.contact-aura {
+  position: absolute;
+  z-index: -1;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(64px);
+  pointer-events: none;
+}
+
+.contact-aura--violet {
+  top: -32%;
+  left: -14%;
+  width: 58%;
+  background: radial-gradient(circle, rgba(139, 123, 255, 0.68) 0%, transparent 68%);
+  animation: contact-aura-a 14s ease-in-out infinite alternate;
+}
+
+.contact-aura--teal {
+  right: -16%;
+  bottom: -38%;
+  width: 62%;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.5) 0%, transparent 68%);
+  animation: contact-aura-b 18s ease-in-out infinite alternate;
+}
+
+.contact-aura--rose {
+  top: 30%;
+  right: 12%;
+  width: 34%;
+  background: radial-gradient(circle, rgba(251, 113, 133, 0.32) 0%, transparent 68%);
+  animation: contact-aura-c 22s ease-in-out infinite alternate;
+}
+
+.contact-ring {
+  position: absolute;
+  top: -64px;
+  right: -56px;
+  z-index: -1;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  animation: spin-slow 52s linear infinite;
+  pointer-events: none;
+}
+
+.contact-ring::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 14px rgba(45, 212, 191, 0.95);
+}
+
+.contact-dots {
+  position: absolute;
+  left: 28px;
+  bottom: 24px;
+  z-index: -1;
+  width: 132px;
+  height: 88px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.2px, transparent 1.2px);
+  background-size: 14px 14px;
+  opacity: 0.4;
+  -webkit-mask-image: linear-gradient(140deg, #000, transparent 82%);
+  mask-image: linear-gradient(140deg, #000, transparent 82%);
+  pointer-events: none;
+}
+
+@keyframes contact-aura-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(12%, 14%, 0) scale(1.12);
+  }
+}
+
+@keyframes contact-aura-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-12%, -10%, 0) scale(1.1);
+  }
+}
+
+@keyframes contact-aura-c {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.95);
+  }
+  100% {
+    transform: translate3d(-16%, 10%, 0) scale(1.1);
+  }
+}
+
+/* Content */
+.contact-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(22px, 3.2vw, 32px);
+}
+
+.contact-copy {
+  max-width: 30ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.14rem, 2.3vw, 1.58rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.022em;
+  color: #f2f4ff;
+  text-wrap: balance;
+}
+
+/* --------------------------------------------------------------------------
+   Glowing mailto button
+   -------------------------------------------------------------------------- */
+.contact-mail {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  width: min(100%, 520px);
+  min-height: 64px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: linear-gradient(135deg, #9384ff 0%, #6d5cff 52%, #5546e6 100%);
+  box-shadow: 0 20px 44px -20px rgba(124, 108, 255, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(20, 12, 80, 0.35);
+  color: #fff;
+  text-align: left;
+  transition: transform 0.36s var(--ease-out), box-shadow 0.36s ease, filter 0.36s ease;
+}
+
+/* Blurred glow behind the button */
+.contact-mail::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(120deg, #8b7bff 0%, #2dd4bf 52%, #fb7185 100%);
+  filter: blur(20px);
+  opacity: 0.42;
+  transition: opacity 0.4s ease, filter 0.4s ease;
+  pointer-events: none;
+}
+
+.contact-mail:hover,
+.contact-mail:focus-visible {
+  transform: translateY(-3px);
+  filter: brightness(1.06);
+  box-shadow: 0 28px 56px -20px rgba(124, 108, 255, 1), inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(20, 12, 80, 0.35);
+}
+
+.contact-mail:hover::before,
+.contact-mail:focus-visible::before {
+  opacity: 0.85;
+  filter: blur(26px);
+}
+
+.contact-mail:active {
+  transform: translateY(-1px);
+}
+
+.contact-mail-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.contact-mail-sheen::before {
+  content: '';
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: -42%;
+  width: 34%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.46) 50%, transparent 100%);
+  transform: skewX(-20deg) translateX(0);
+  transition: transform 0.95s var(--ease-out);
+}
+
+.contact-mail:hover .contact-mail-sheen::before,
+.contact-mail:focus-visible .contact-mail-sheen::before {
+  transform: skewX(-20deg) translateX(560%);
+}
+
+.contact-mail-icon {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  font-size: 1.02rem;
+  transition: transform 0.4s var(--ease-out), background-color 0.3s ease;
+}
+
+.contact-mail:hover .contact-mail-icon,
+.contact-mail:focus-visible .contact-mail-icon {
+  transform: rotate(-8deg) scale(1.06);
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+.contact-mail-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.contact-mail-label {
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.contact-mail-address {
+  font-family: var(--font-display);
+  font-size: clamp(0.86rem, 2vw, 1.04rem);
+  font-weight: 600;
+  line-height: 1.36;
+  letter-spacing: -0.015em;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.contact-mail-arrow {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(8, 10, 24, 0.26);
+  color: #fff;
+  font-size: 0.74rem;
+  transition: transform 0.36s var(--ease-out), background-color 0.3s ease;
+}
+
+.contact-mail:hover .contact-mail-arrow,
+.contact-mail:focus-visible .contact-mail-arrow {
+  transform: translateX(3px);
+  background-color: rgba(8, 10, 24, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   Social pills
+   -------------------------------------------------------------------------- */
+.contact-socials {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.contact-socials-label {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-social-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.contact-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.045);
+  color: #e6e9fa;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: transform 0.32s var(--ease-out), border-color 0.32s ease,
+    background-color 0.32s ease, box-shadow 0.32s ease, color 0.32s ease;
+}
+
+.contact-social i {
+  font-size: 0.96rem;
+  color: var(--muted);
+  transition: color 0.3s ease, transform 0.4s var(--ease-out);
+}
+
+.contact-social:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--brand, #8b7bff) 55%, transparent);
+  background: color-mix(in srgb, var(--brand, #8b7bff) 13%, rgba(255, 255, 255, 0.04));
+  color: #fff;
+  box-shadow: 0 16px 32px -18px color-mix(in srgb, var(--brand, #8b7bff) 75%, transparent);
+}
+
+.contact-social:hover i {
+  color: var(--brand, #8b7bff);
+  transform: scale(1.14) rotate(-6deg);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .contact-copy {
+    max-width: 26ch;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-panel {
+    padding: 30px 16px 28px;
+    border-radius: 26px;
+  }
+
+  .contact-mail {
+    gap: 10px;
+    padding: 10px;
+    border-radius: 20px;
+  }
+
+  .contact-mail-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    font-size: 0.94rem;
+  }
+
+  .contact-mail-label {
+    letter-spacing: 0.13em;
+  }
+
+  .contact-ring {
+    width: 170px;
+    height: 170px;
+    top: -54px;
+    right: -48px;
+  }
+
+  .contact-dots {
+    left: 16px;
+    bottom: 16px;
+    width: 100px;
+    height: 68px;
+  }
+}
+
+@media (max-width: 400px) {
+  .contact-mail {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .contact-mail-arrow {
+    display: none;
+  }
+
+  .contact-mail-address {
+    font-size: 0.86rem;
+  }
+
+  .contact-social-list {
+    gap: 8px;
+  }
+
+  .contact-social {
+    padding: 9px 14px;
+    font-size: 0.83rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .contact-panel {
+    padding: 26px 13px 24px;
+  }
+
+  .contact-mail {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .contact-mail-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+
+  .contact-mail-address {
+    font-size: 0.8rem;
+  }
+
+  .contact-copy {
+    font-size: 1.05rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-aura,
+  .contact-ring {
+    animation: none !important;
+  }
+
+  .contact-mail:hover,
+  .contact-mail:focus-visible {
+    transform: none;
+  }
+
+  .contact-mail-sheen {
+    display: none;
+  }
+}

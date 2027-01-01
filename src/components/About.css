@@ -1,0 +1,236 @@
+.about-grid {
+  align-items: stretch;
+}
+
+.about-cell {
+  display: flex;
+  min-width: 0;
+}
+
+.about-cell--journey {
+  grid-column: span 7;
+}
+
+.about-side {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.about-side .about-cell {
+  flex: 1;
+}
+
+.about-card {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 28px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.about-cell:hover .about-card {
+  border-color: rgba(139, 123, 255, 0.28);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.about-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.about-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid rgba(139, 123, 255, 0.3);
+  background: rgba(139, 123, 255, 0.14);
+  color: #d9d2ff;
+  font-size: 1.06rem;
+  transition: transform 0.4s var(--ease-spring);
+}
+
+.about-cell:hover .about-icon {
+  transform: translateY(-2px) rotate(-5deg);
+}
+
+.about-icon--teal {
+  border-color: rgba(45, 212, 191, 0.3);
+  background: rgba(45, 212, 191, 0.13);
+  color: #8bf0e3;
+}
+
+.about-icon--amber {
+  border-color: rgba(251, 191, 36, 0.3);
+  background: rgba(251, 191, 36, 0.12);
+  color: #fcd57a;
+}
+
+.about-index,
+.about-tag {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.about-tag {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.045);
+  color: #cfd4e7;
+}
+
+.about-card h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.6vw, 1.32rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+
+.about-card p {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+/* Journey card */
+.about-journey {
+  padding: clamp(24px, 3.2vw, 40px);
+  gap: 16px;
+  justify-content: center;
+  background: linear-gradient(
+    155deg,
+    rgba(139, 123, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.045) 42%,
+    rgba(45, 212, 191, 0.05) 100%
+  );
+}
+
+.about-journey h3 {
+  font-size: clamp(1.5rem, 2.3vw, 1.9rem);
+}
+
+.about-journey p {
+  max-width: 58ch;
+  font-size: clamp(0.97rem, 1.2vw, 1.03rem);
+  line-height: 1.82;
+}
+
+.about-watermark {
+  position: absolute;
+  right: -12px;
+  bottom: -38px;
+  font-size: 10rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.035);
+  transform: rotate(-8deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-journey > :not(.about-watermark) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Side cards */
+.about-education h3,
+.about-foundation h3 {
+  margin-top: 2px;
+}
+
+.about-foundation p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.about-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.about-chip {
+  border-color: rgba(139, 123, 255, 0.26);
+  background: rgba(139, 123, 255, 0.1);
+  color: #e0dcff;
+  font-size: 0.76rem;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+.about-chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(45, 212, 191, 0.45);
+  background: rgba(45, 212, 191, 0.12);
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .about-cell--journey,
+  .about-side {
+    grid-column: 1 / -1;
+  }
+
+  .about-side {
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  .about-card {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 680px) {
+  .about-side {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .about-grid {
+    gap: 14px;
+  }
+
+  .about-card {
+    padding: 22px 20px;
+    border-radius: 24px;
+  }
+
+  .about-journey {
+    padding: 24px 20px;
+  }
+
+  .about-watermark {
+    font-size: 7.5rem;
+    right: -16px;
+    bottom: -28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-card,
+  .about-icon,
+  .about-chip {
+    transition: none !important;
+  }
+}

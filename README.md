@@ -1,149 +1,68 @@
-# Professional Portfolio Website
+# Kirthika — Full Stack Developer Portfolio
 
-A modern, responsive single-page portfolio website showcasing Java Full Stack Development skills and projects.
+A personal portfolio for **Kirthika**, a Full Stack Developer and B.Tech Information Technology student. Built with React and Vite, the site uses a dark modern visual direction with bento grids, glassmorphism cards, code-drawn decorations and scroll-reveal motion.
 
-## 🚀 Features
+## Highlights
 
-- **Responsive Design**: Mobile-first approach with CSS Grid and Flexbox
-- **Modern Technologies**: HTML5, CSS3, and advanced JavaScript
-- **Interactive Elements**: Smooth scrolling, animations, and form validation
-- **Accessibility**: WCAG 2.1 compliant with semantic HTML
-- **Performance Optimized**: Lazy loading, debounced scroll handlers
-- **Cross-browser Compatible**: Works on all modern browsers
+- **Dark modern + bento + glass UI** — 12-column bento layouts, glass cards, animated gradient background blobs, grid, noise and vignette.
+- **Purposeful motion** — word/character hero text reveal, IntersectionObserver scroll reveals, skill-card cursor spotlight and icon bob, project image zoom on hover, and glowing contact button effects.
+- **Accessible by default** — skip link, visible `:focus-visible` outlines, semantic landmarks, alt text, ≥44px touch targets, and a full `prefers-reduced-motion` fallback that shows all content immediately.
+- **Responsive** — verified from 1440px desktop down to 280px mobile with no horizontal overflow.
+- **Real content only** — live project, skills, education and contact details; no slider or dead links.
 
-## 📁 Project Structure
+## Sections
 
-```
-portfolio/
-├── index.html          # Main HTML structure
-├── styles.css          # CSS with variables and responsive design
-├── script.js           # Interactive JavaScript functionality
-└── README.md          # Project documentation
-```
+- **Home** — introduction, portrait card with floating skill chips, role/education/current-focus tiles.
+- **About Me** — journey, education and foundation cards.
+- **Technical Skills** — HTML5, CSS3, React.js, Java, Figma, Git & GitHub, Canva.
+- **Featured Projects** — Sevai Hub, Vita5, Customer Chatbot, Smart Mentis.
+- **Education & Certifications** — Project Expo 2nd Prize, Java Programming, Python fundamentals, Customer Chatbot team project.
+- **Get In Touch** — email button and links to GitHub, LinkedIn, Email and HackerRank.
+- **Footer** — copyright and back-to-top control.
 
-## 🎨 Sections
+## Tech Stack
 
-1. **Hero Section**: Introduction with call-to-action buttons
-2. **About**: Learning journey in Java Full Stack Development
-3. **Skills**: Technical skills with animated progress bars
-4. **Projects**: Featured projects with descriptions and tech stacks
-5. **Credentials**: Education and certification timeline
-6. **Contact**: Contact form with validation and social links
+- [React 19](https://react.dev/) + [Vite 8](https://vite.dev/)
+- Hand-written CSS with custom properties (no CSS framework)
+- Google Fonts (Sora + Inter) and Font Awesome 6 icons via CDN
+- ESLint with `@eslint/js`, `eslint-plugin-react-hooks` and `eslint-plugin-react-refresh`
 
-## 🛠️ Technologies Used
+## Getting Started
 
-### Frontend
-- **HTML5**: Semantic structure and accessibility
-- **CSS3**: Modern styling with CSS Grid, Flexbox, and variables
-- **JavaScript**: ES6+ features, DOM manipulation, and animations
-- **Font Awesome**: Icons for enhanced visual appeal
-- **Google Fonts**: Inter font family for typography
+Requires Node.js 20.19+ (or 22.12+) and npm.
 
-### Key Features
-- CSS Custom Properties (Variables) for consistent theming
-- Intersection Observer API for scroll animations
-- Form validation with real-time feedback
-- Mobile-responsive navigation with hamburger menu
-- Smooth scrolling and parallax effects
-- Performance optimizations (debouncing, lazy loading)
-
-## 🎯 Customization Guide
-
-### Personal Information
-Update the following in `index.html`:
-- Name: Replace "Krishna Raj" with your name
-- Contact information in the contact section
-- Social media links
-- Project descriptions and links
-
-### Styling
-Modify CSS variables in `styles.css`:
-```css
-:root {
-    --primary-color: #2563eb;    /* Main brand color */
-    --accent-color: #f59e0b;     /* Accent color */
-    --text-primary: #1e293b;     /* Primary text color */
-    /* ... other variables */
-}
+```bash
+npm install
+npm run dev       # start the development server
+npm run build     # production build into dist/
+npm run preview   # serve the production build locally
+npm run lint      # run ESLint
 ```
 
-### Projects
-Update the projects section with your actual projects:
-1. Replace project titles and descriptions
-2. Update technology tags
-3. Add real GitHub and demo links
-4. Replace placeholder icons with project screenshots
+## Project Structure
 
-### Skills
-Modify the skills section:
-1. Update skill names and icons
-2. Adjust progress bar percentages
-3. Add or remove skills as needed
+```text
+portfolio-react/
+├── public/                 # favicon, project & credential images
+├── src/
+│   ├── assets/             # profile photo
+│   ├── components/         # Background, Navbar, Hero, About, Skills,
+│   │                       # Projects, Credentials, Contact, Footer, RevealText
+│   ├── App.jsx             # page shell + scroll reveal controller
+│   ├── index.css           # design tokens, base styles, buttons, reveal rules
+│   └── main.jsx
+├── index.html
+├── package.json
+└── vite.config.js
+```
 
-## 📱 Responsive Breakpoints
+## Deployment
 
-- **Mobile**: < 768px
-- **Tablet**: 768px - 1024px
-- **Desktop**: > 1024px
+`npm run build` outputs a static site to `dist/` that can be hosted on any static host (GitHub Pages, Netlify, Vercel, Cloudflare Pages, etc.).
 
-## ♿ Accessibility Features
+## Contact
 
-- Semantic HTML5 structure
-- ARIA labels and roles
-- Keyboard navigation support
-- Focus management
-- High contrast mode support
-- Screen reader compatibility
-- Reduced motion support
-
-## 🚀 Performance Features
-
-- Optimized CSS and JavaScript
-- Lazy loading for images
-- Debounced scroll handlers
-- Efficient DOM manipulation
-- Minimal external dependencies
-
-## 📧 Contact Form
-
-The contact form includes:
-- Real-time validation
-- Error handling and display
-- Success/error messages
-- Form reset after submission
-- Accessibility features
-
-## 🎨 Color Scheme
-
-- **Primary**: Blue (#2563eb)
-- **Secondary**: Slate (#64748b)
-- **Accent**: Amber (#f59e0b)
-- **Background**: White (#ffffff)
-- **Text**: Dark slate (#1e293b)
-
-## 🔧 Browser Support
-
-- Chrome 60+
-- Firefox 60+
-- Safari 12+
-- Edge 79+
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 🤝 Contributing
-
-Feel free to fork this project and customize it for your own portfolio. If you find any bugs or have suggestions for improvements, please open an issue or submit a pull request.
-
-## 📞 Support
-
-For questions or support, please contact:
-- Email: krishnaraj@example.com
-- GitHub: [Your GitHub Profile]
-- LinkedIn: [Your LinkedIn Profile]
-
----
-
-**Built with ❤️ for the developer community**
-
+- GitHub: [kirthika20072005](https://github.com/kirthika20072005)
+- LinkedIn: [Kirthika A](https://www.linkedin.com/in/kirthika-a-697898291/)
+- HackerRank: [kirthikaboomika1](https://www.hackerrank.com/profile/kirthikaboomika1)
+- Email: [kirthikaboomika000@gmail.com](mailto:kirthikaboomika000@gmail.com)
